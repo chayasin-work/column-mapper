@@ -1,0 +1,197 @@
+# Canonical Column Registry
+# Each entry defines a standard column with aliases (Thai & English),
+# sensitivity flags, and optional validation patterns.
+
+CID:
+  description: "Thai citizen national ID number (13 digits)"
+  aliases:
+    - บัตรประชาชน
+    - เลขบัตรประชาชน
+    - เลขบัตรประชน        # common typo
+    - เลขประจำตัวประชาชน
+    - citizen_id
+    - national_id
+    - nationalid
+    - id_card
+    - cid
+  sample_pattern: "^\\d{13}$"
+  sensitive: true
+  hash_method: sha256
+
+FIRSTNAME:
+  description: "First name only"
+  aliases:
+    - ชื่อ
+    - ชื่อจริง
+    - firstname
+    - first_name
+    - fname
+  sensitive: true
+  hash_method: sha256
+
+LASTNAME:
+  description: "Last name only"
+  aliases:
+    - นามสกุล
+    - สกุล
+    - lastname
+    - last_name
+    - lname
+    - surname
+  sensitive: true
+  hash_method: sha256
+
+FULLNAME:
+  description: "Combined full name (first + last)"
+  aliases:
+    - "ชื่อ-นามสกุล"
+    - ชื่อนามสกุล
+    - fullname
+    - full_name
+    - name
+  sensitive: true
+  hash_method: sha256
+
+ADDR_HOUSE_NO:
+  description: "House number"
+  aliases:
+    - บ้านเลขที่
+    - house_no
+    - home_add_house_no
+    - curr_add_house_no
+  sensitive: false
+
+ADDR_VILLAGE:
+  description: "Village / Moo"
+  aliases:
+    - หมู่บ้าน
+    - หมู่
+    - village
+    - home_add_village
+    - moo
+  sensitive: false
+
+ADDR_ALLEY:
+  description: "Alley / Trok"
+  aliases:
+    - ตรอก
+    - alley
+    - trok
+  sensitive: false
+
+ADDR_LANE:
+  description: "Lane / Soi"
+  aliases:
+    - ซอย
+    - lane
+    - soi
+  sensitive: false
+
+ADDR_ROAD:
+  description: "Road / Street"
+  aliases:
+    - ถนน
+    - road
+    - street
+  sensitive: false
+
+ADDR_SUBDISTRICT:
+  description: "Subdistrict name"
+  aliases:
+    - ตำบล
+    - แขวง
+    - subdistrict
+    - subdistrictname
+    - tambon
+    - khwaeng
+  sensitive: false
+
+ADDR_SUBDISTRICT_CODE:
+  description: "Subdistrict code"
+  aliases:
+    - รหัสตำบล
+    - subdistrict_code
+  sensitive: false
+
+ADDR_DISTRICT:
+  description: "District name"
+  aliases:
+    - อำเภอ
+    - เขต
+    - district
+    - amphoe
+  sensitive: false
+
+ADDR_DISTRICT_CODE:
+  description: "District code"
+  aliases:
+    - รหัสอำเภอ
+    - district_code
+    - amphoe_code
+  sensitive: false
+
+ADDR_PROVINCE:
+  description: "Province name"
+  aliases:
+    - จังหวัด
+    - province
+    - changwat
+    - homeprovince
+  sensitive: false
+
+ADDR_POSTCODE:
+  description: "Postal code"
+  aliases:
+    - รหัสไปรษณีย์
+    - รหัสไปรษณี
+    - postcode
+    - zipcode
+    - postal_code
+  sample_pattern: "^\\d{5}$"
+  sensitive: false
+
+ORG_NAME:
+  description: "Organization name"
+  aliases:
+    - หน่วยงานที่ให้บริการ
+    - ชื่อหน่วยงาน
+    - officename
+    - bureauname
+  sensitive: false
+
+ORG_CODE:
+  description: "Organization code"
+  aliases:
+    - รหัสหน่วยงาน
+    - officecode
+    - departmentname
+    - org_code
+  sensitive: false
+
+DATE:
+  description: "Generic date field"
+  aliases:
+    - วันที่
+    - date
+    - approvedate
+    - deliverdate
+    - trackingdate
+  sensitive: false
+
+GENDER:
+  description: "Gender / sex"
+  aliases:
+    - เพศ
+    - gender
+    - sex
+  sensitive: false
+
+PREFIX:
+  description: "Name prefix / title (e.g. นาย, นาง, Mr., Mrs.)"
+  aliases:
+    - คำนำหน้า
+    - คำนำหน้าชื่อ
+    - prefix
+    - title
+    - salutation
+  sensitive: false
